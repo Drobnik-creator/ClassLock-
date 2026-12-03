@@ -22,7 +22,7 @@ final class Session {
         String[] allow=real?packages(a):new String[0];
         if(real && dpm(a).getLockTaskPackages(admin(a)).length!=0)throw new IllegalStateException("Используйте отдельное тестовое устройство без активной политики Lock Task");
         long until=System.currentTimeMillis()+duration, elapsed=SystemClock.elapsedRealtime()+duration;
-        if(!p(a).edit().putLong("until",until).putLong("elapsedUntil",elapsed).putBoolean("managed",real).putString("title",title).commit())throw new IllegalStateException("Не удалось сохранить сеанс");
+        if(!p(a).edit().putLong("until",until).putLong("elapsedUntil",elapsed).putBoolean("managed",real).putBoolean("focus_test",false).putString("title",title).commit())throw new IllegalStateException("Не удалось сохранить сеанс");
         try {
             AlarmManager am=a.getSystemService(AlarmManager.class);
             if(exact(a))am.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,elapsed,endIntent(a));else am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,elapsed,endIntent(a));
@@ -38,7 +38,7 @@ final class Session {
             dpm(c).setLockTaskPackages(admin(c),new String[0]);
         }
         c.getSystemService(AlarmManager.class).cancel(endIntent(c));
-        p(c).edit().remove("until").remove("elapsedUntil").remove("managed").remove("title").commit();
+        p(c).edit().remove("until").remove("elapsedUntil").remove("managed").remove("focus_test").remove("title").commit();
         if(had)try(Store db=new Store(c)){db.log(selected(c),why);}
     }
 }
