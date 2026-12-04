@@ -1,1 +1,7 @@
-PASS: 15 checks (time boundaries, weekly recurrence, overlaps, validation)
+ClassLock 0.5.0 checks
+- LessonTest.java: PASS, 15 checks (lesson boundaries, weekly recurrence, overlap validation, input validation).
+- Android XML files: PASS, parsed with Python XML parser.
+- Manifest: PASS, launcher/HOME/Settings visibility signatures present; QUERY_ALL_PACKAGES not requested.
+- Source consistency: PASS, app selector, protected-package list, explicit accessibility disclosure, optional schedule auto-start are present.
+- Full Android Gradle build: NOT RUN in the packaging environment (Android SDK/Gradle are not installed here). Build with Android Studio on the user's computer and inspect any Build output errors.
+- Device integration tests: pending on Android Emulator/device.
