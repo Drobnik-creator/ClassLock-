@@ -1,7 +1,9 @@
-ClassLock 0.5.0 checks
+ClassLock 0.5.1 checks
 - LessonTest.java: PASS, 15 checks (lesson boundaries, weekly recurrence, overlap validation, input validation).
-- Android XML files: PASS, parsed with Python XML parser.
+- Android XML files: PASS, parsed with Python XML parser (manifest, debug manifest, theme, service metadata, vector icon, device-admin metadata).
 - Manifest: PASS, launcher/HOME/Settings visibility signatures present; QUERY_ALL_PACKAGES not requested.
-- Source consistency: PASS, app selector, protected-package list, explicit accessibility disclosure, optional schedule auto-start are present.
-- Full Android Gradle build: NOT RUN in the packaging environment (Android SDK/Gradle are not installed here). Build with Android Studio on the user's computer and inspect any Build output errors.
-- Device integration tests: pending on Android Emulator/device.
+- Source consistency: PASS, app selector, protected-package list, explicit accessibility disclosure, optional schedule auto-start and active-session timer are present.
+- Design update: PASS, updated palette constants, dark theme, status/navigation bars, app selector rows, primary/danger action colors, and vector launcher icon are present.
+- Full Android Gradle build of 0.5.1: NOT RUN in the packaging environment (Android SDK/Gradle are not installed here). Build in Android Studio on the target computer before release.
+- Visual QA of 0.5.1: PENDING on the Android Emulator; compare phone-sized layout, dialog contrast and bottom navigation before recording.
+- Device integration tests: pending on Android Emulator/device. Previous user test confirmed the 0.5 selector logic only after choosing apps; this package changes presentation and app version, so rerun the test on the exact new build.
